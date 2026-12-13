@@ -10,7 +10,7 @@ class XOXOyunu:
         self.p = tk.Tk()
         self.p.title("XOX")
 
-        self.tahta = [[""] * 3 for _ in range(3)]
+        self.tahta = [[" "] * 3 for _ in range(3)]
         self.dugmeler = [[None] * 3 for _ in range(3)]
         self.sira = "X"
         self.oyun_bitti = False
@@ -19,7 +19,7 @@ class XOXOyunu:
             for j in range(3):
                 dugme = tk.Button(
                     self.p,
-                    text="",
+                    text=" ",
                     width=5,
                     height=2,
                     font=("Arial", 16),
@@ -28,36 +28,34 @@ class XOXOyunu:
                 dugme.grid(row=i, column=j, padx=3, pady=3)
                 self.dugmeler[i][j] = dugme
 
-    def kazanan_var_mi(self, oyuncu):
-        n = len(self.tahta)
-        for i in range(n):
-            if self.tahta[i][0] == oyuncu and self.tahta[i][1] == oyuncu and self.tahta[i][2] == oyuncu:
-                return True
-            if self.tahta[0][i] == oyuncu and self.tahta[1][i] == oyuncu and self.tahta[2][i] == oyuncu:
-                return True
-        if self.tahta[0][0] == oyuncu and self.tahta[1][1] == oyuncu and self.tahta[2][2] == oyuncu:
-            return True
-        if self.tahta[0][2] == oyuncu and self.tahta[1][1] == oyuncu and self.tahta[2][0] == oyuncu:
-            return True
-        return False
+    def kazanan(self):
+        t = self.tahta
+        hatlar = [satir for satir in t]
+        hatlar += [[t[r][c] for r in range(3)] for c in range(3)]
+        hatlar += [[t[i][i] for i in range(3)],
+                   [t[i][2 - i] for i in range(3)]]
+        for h in hatlar:
+            if h[0] != " " and h.count(h[0]) == 3:
+                return h[0]
+        return None
 
     def tahta_dolu_mu(self):
-        for i in range(len(self.tahta)):
-            for j in range(len(self.tahta[i])):
-                if self.tahta[i][j] == "":
-                    return False
+        for satir in self.tahta:
+            if " " in satir:
+                return False
         return True
 
     def tikla(self, i, j):
-        if self.oyun_bitti or self.tahta[i][j] != "":
+        if self.oyun_bitti or self.tahta[i][j] != " ":
             return
 
         self.tahta[i][j] = self.sira
         self.dugmeler[i][j].config(text=self.sira)
 
-        if self.kazanan_var_mi(self.sira):
+        kazanan_oyuncu = self.kazanan()
+        if kazanan_oyuncu is not None:
             self.oyun_bitti = True
-            messagebox.showinfo("Oyun Bitti", f"{self.sira} kazandı!")
+            messagebox.showinfo("Oyun Bitti", f"{kazanan_oyuncu} kazandı!")
         elif self.tahta_dolu_mu():
             self.oyun_bitti = True
             messagebox.showinfo("Oyun Bitti", "Berabere!")
