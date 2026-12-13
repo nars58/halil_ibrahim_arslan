@@ -58,6 +58,13 @@ def canli_konumlar(t):
     return konumlar
 
 
+def konum_metni(konumlar):
+    metin = ""
+    for satir, sutun in konumlar:
+        metin += f"({satir},{sutun}) "
+    return metin.strip()
+
+
 tahta = tahta_olustur(8, 8)
 tahta[0][1] = 1
 tahta[1][2] = 1
@@ -65,11 +72,11 @@ tahta[2][0] = 1
 tahta[2][1] = 1
 tahta[2][2] = 1
 
-print("Başlangıç canlılar:", canli_konumlar(tahta))
+print("Başlangıç canlılar:", konum_metni(canli_konumlar(tahta)))
 tahta_yazdir(tahta)
 
 for _ in range(4):
     tahta = sonraki_nesil(tahta)
 
-print("\n4 nesil sonra:", canli_konumlar(tahta))
+print("\n4 nesil sonra:     ", konum_metni(canli_konumlar(tahta)))
 tahta_yazdir(tahta)

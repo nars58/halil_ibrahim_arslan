@@ -42,6 +42,8 @@ def sihirli_mi(m):
 
 
 def siyam(n):
+    if n < 1 or n % 2 == 0:
+        return None
     kare = [[0] * n for _ in range(n)]
     satir = 0
     sutun = n // 2
